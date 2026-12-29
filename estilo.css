@@ -203,3 +203,15 @@ legend{padding:0;margin-bottom:10px;color:var(--claro);font-weight:600;font-size
 }
 @media(max-width:400px){#pedido fieldset:not(.tipo){grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){.barra{transition:none}}
+/* quero vender, quero comprar e perguntas */
+.contato .fala h1{font-size:clamp(38px,4.2vw,58px)}
+.partes>section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(32px,6vw,96px);padding:clamp(36px,4.5vw,64px) 0;border-top:1px solid var(--linha)}
+.partes>section:first-child{border-top:0;padding-top:0}.partes>section:last-child{padding-bottom:0}
+.partes h2{font-size:clamp(26px,2.6vw,36px)}
+.partes .corpo>:first-child{margin-top:0}
+.partes td:first-child{color:var(--claro);font-weight:500}
+.outra{background:var(--chapa);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px 32px;padding-block:44px}
+.outra h2{font-size:clamp(24px,2.4vw,32px)}.outra .acoes{margin:0}
+@media(max-width:860px){.partes>section{grid-template-columns:minmax(0,1fr)}}
+.partes h3+p{margin-top:8px}
+.abre:has(+.partes){padding-bottom:0}
