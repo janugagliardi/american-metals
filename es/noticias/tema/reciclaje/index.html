@@ -39,5 +39,30 @@
  <div><b>Noticias</b><ul><li><a href="index.html">Reciclaje</a></li><li><a href="../proceso/index.html">Proceso y aleaciones</a></li><li><a href="../tecnologia/index.html">Tecnología</a></li><li><a href="../mercado/index.html">Mercado mundial</a></li><li><a href="../america-latina/index.html">América Latina</a></li><li><a href="../aplicaciones/index.html">Aplicaciones</a></li></ul></div>
  <div><b>Contacto</b><ul><li><a href="mailto:info@theamericanmetals.com">info@theamericanmetals.com</a></li><li><a href="../../rss.xml">Canal RSS</a></li></ul></div>
 </footer>
+<div class="barra"><a class="botao" href="../../../index.html#vender">Quiero vender chatarra</a><a class="botao" href="../../../index.html#comprar">Quiero comprar tochos</a><a class="zap" href="https://wa.me/19548215919?text=Hola%2C%20vengo%20del%20sitio%20de%20American%20Metals." target="_blank" rel="noopener"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.5-4.6A9 9 0 1 1 8 19.7z"/><path d="M9 8.2c-.3 3.600 3.200 7.200 6.800 6.900l.3-1.900-2-.9-.9 1c-1.200-.5-2-1.300-2.500-2.500l1-.9-.9-2z" fill="currentColor" stroke="none"/></svg><span>WhatsApp</span></a></div>
+<script>
+{
+const $=(s,p=document)=>p.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* formulário: monta a mensagem e abre no WhatsApp ou no e-mail; nada é enviado nem guardado pelo site */
+const F=$('#pedido');
+const tipo=h=>{const k={vender:'v',comprar:'c'}[h];if(!F||!k)return;$(`input[value=${k}]`,F).checked=true;troca()};
+const troca=()=>{const k=F.tipo.value;for(const g of F.querySelectorAll('fieldset[data-t]')){g.hidden=g.disabled=g.dataset.t!==k}};
+if(F){
+ F.querySelectorAll('[name=tipo]').forEach(i=>i.onchange=troca);troca();
+ F.onsubmit=e=>{
+  e.preventDefault();const k=F.tipo.value,L=[F.dataset[k],''];
+  for(const c of F.querySelectorAll('[data-r]'))if(!c.matches(':disabled')&&c.value.trim())L.push(c.dataset.r+': '+c.value.trim());
+  const a=document.createElement('a'),zap=e.submitter?.value!=='mail';
+  a.href=zap?'https://wa.me/19548215919?text='+encodeURIComponent(L.join('\n')):'mailto:info@theamericanmetals.com?subject='+encodeURIComponent(F.dataset[k])+'&body='+encodeURIComponent(L.join('\r\n'));
+  if(zap){a.target='_blank';a.rel='noopener'}
+  document.body.append(a);a.click();a.remove();$('.aviso',F).hidden=false};
+ $$('a[href$="#vender"],a[href$="#comprar"]').forEach(a=>a.addEventListener('click',()=>tipo(a.getAttribute('href').split('#').pop())));
+ addEventListener('hashchange',()=>tipo(location.hash.slice(1)));tipo(location.hash.split('#').pop());
+}
+/* barra de contato: some quando os botões ou o formulário já estão na tela */
+const B=$('.barra'),V=new Set(),O=new IntersectionObserver(x=>{for(const i of x)i.isIntersecting?V.add(i.target):V.delete(i.target);B.classList.toggle('some',V.size>0)});
+$$('.acoes,#pedido').forEach(x=>O.observe(x));
+}
+</script>
 </body>
 </html>
